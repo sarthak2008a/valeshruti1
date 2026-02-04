@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Valentine, My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Gloria+Hallelujah&family=Patrick+Hand&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. SETTINGS & THEME --- */
+        :root {
+            --red: #d90429;
+            --pink: #ff4d6d;
+            --soft-pink: #ffe5ec;
+            --cream: #fff0f3;
+            --white: #ffffff;
+            --text: #2b2d42;
+            --wood: #5e4b35;
+            --night: #1a0b0f;
+            --glow-yellow: #ffdd00;
+            
+            /* Floral Pattern for Boy's Shirt */
+            --pattern-boy: 
+                radial-gradient(circle, #8d99ae 15%, transparent 16%), 
+                radial-gradient(circle at 10px 10px, #2b2d42 15%, transparent 16%);
+            
+            /* Floral Pattern for Girl's Dress */
+            --pattern-girl: 
+                radial-gradient(circle, #ffccd5 20%, transparent 21%), 
+                radial-gradient(circle at 15px 15px, #d90429 10%, transparent 11%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--soft-pink);
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text);
+            overflow-x: hidden; /* Hide horizontal scroll */
+        }
+
+        /* --- 2. DECORATIVE STRING LIGHTS --- */
+        .light-rope {
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            position: absolute;
+            z-index: 100;
+            margin: -15px 0 0 0;
+            padding: 0;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .light-rope li {
+            position: relative;
+            animation-fill-mode: both; 
+            animation-iteration-count: infinite;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: inline-block;
+            width: 12px;
+            height: 28px;
+            border-radius: 50%;
+            margin: 20px;
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0px 5px 24px 3px rgba(255, 255, 255, 1);
+            animation-name: flash-1;
+            animation-duration: 2s;
+        }
+
+        .light-rope li:nth-child(2n+1) {
+            background: rgba(255, 215, 0, 1);
+            box-shadow: 0px 5px 24px 3px rgba(255, 215, 0, 0.5);
+            animation-name: flash-2;
+            animation-duration: 3.4s;
+        }
+
+        .light-rope li:nth-child(4n+2) {
+            background: rgba(255, 69, 0, 1);
+            box-shadow: 0px 5px 24px 3px rgba(255, 69, 0, 0.5);
+            animation-name: flash-3;
+            animation-duration: 1.8s;
+        }
+
+        @keyframes flash-1 { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        @keyframes flash-2 { 0%, 100% { opacity: 0.8; } 50% { opacity: 0.3; } }
+        @keyframes flash-3 { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.4; } }
+
+        /* --- 3. BACKGROUND ANIMATIONS --- */
+        .cloud {
+            position: fixed;
+            background: #fff;
+            border-radius: 100px;
+            z-index: -2;
+            opacity: 0.8;
+            animation: floatCloud linear infinite;
+        }
+        .cloud::after, .cloud::before {
+            content: ''; position: absolute; background: inherit; border-radius: 50%;
+        }
+        .cloud::after { width: 40px; height: 40px; top: -20px; left: 15px; }
+        .cloud::before { width: 55px; height: 55px; top: -30px; left: 40px; }
+
+        @keyframes floatCloud { from { left: -300px; } to { left: 100vw; } }
+
+        /* --- 4. SECTIONS LAYOUT --- */
+        section {
+            min-height: 90vh; /* Ensures long scroll */
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        h1, h2, h3 { font-family: 'Dancing Script', cursive; text-align: center; color: var(--red); }
+        h1 { font-size: 5rem; margin-bottom: 20px; text-shadow: 3px 3px 0px rgba(255,255,255,0.5); }
+        h2 { font-size: 3.5rem; margin-bottom: 50px; }
+        p { font-size: 1.3rem; line-height: 1.8; color: #444; }
+
+        /* --- 5. THE HERO KISS ANIMATION (CSS ART) --- */
+        .kiss-stage {
+            width: 400px; height: 350px; position: relative; margin-top: 50px;
+        }
+        
+        /* Characters */
+        .doodle-human { position: absolute; bottom: 0; width: 120px; height: 280px; transition: all 1s ease; }
+        
+        .head {
+            width: 70px; height: 75px; background: #ffdbac; border-radius: 50%; position: absolute; top: 0; z-index: 5; border: 3px solid #444;
+        }
+        .eye { width: 8px; height: 8px; background: #333; border-radius: 50%; position: absolute; top: 35px; }
+        
+        /* Boy */
+        .boy { left: 40px; animation: leanBoy 5s infinite ease-in-out; }
+        .boy .head { right: 10px; }
+        .boy .eye { right: 15px; }
+        .boy .hair {
+            width: 75px; height: 40px; background: #4a3b32; border-radius: 50% 50% 0 0; 
+            position: absolute; top: -10px; right: 5px; z-index: 6;
+        }
+        .boy .body {
+            width: 90px; height: 120px; position: absolute; bottom: 80px; right: 0;
+            background-color: #fff; background-image: var(--pattern-boy); background-size: 20px 20px;
+            border-radius: 20px 20px 0 0; border: 3px solid #444;
+        }
+        .boy .legs {
+            width: 80px; height: 85px; background: #333; position: absolute; bottom: 0; right: 5px; border-radius: 0 0 10px 10px;
+        }
+        .boy .arm {
+            width: 60px; height: 15px; background: #ffdbac; position: absolute; 
+            bottom: 150px; right: -20px; transform: rotate(-30deg); border-radius: 10px; border: 2px solid #444; z-index: 7;
+        }
+
+        /* Girl */
+        .girl { right: 40px; animation: leanGirl 5s infinite ease-in-out; }
+        .girl .head { left: 10px; }
+        .girl .eye { left: 15px; }
+        .girl .hair {
+            width: 100px; height: 120px; background: #221a15; border-radius: 50px 50px 0 0;
+            position: absolute; top: -15px; left: -5px; z-index: 4;
+        }
+        .girl .body {
+            width: 100px; height: 180px; position: absolute; bottom: 0; left: 0;
+            background-color: var(--pink); background-image: var(--pattern-girl); background-size: 20px 20px;
+            border-radius: 50px 50px 0 0; /* Dress shape */
+            border: 3px solid #444; z-index: 5;
+        }
+        .girl .arm {
+            width: 60px; height: 15px; background: #ffdbac; position: absolute; 
+            bottom: 140px; left: -10px; transform: rotate(30deg); border-radius: 10px; border: 2px solid #444; z-index: 7;
+        }
+
+        /* Heart Explosion */
+        .kiss-heart {
+            position: absolute; top: 30px; left: 50%; transform: translateX(-50%) scale(0);
+            font-size: 100px; color: var(--red); z-index: 10;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
+            animation: kissPop 5s infinite ease-in-out;
+        }
+
+        @keyframes leanBoy { 0%, 100% { transform: rotate(0deg); } 50% { transform: translateX(50px) rotate(10deg); } }
+        @keyframes leanGirl { 0%, 100% { transform: rotate(0deg); } 50% { transform: translateX(-50px) rotate(-10deg); } }
+        @keyframes kissPop { 0%, 40% { transform: translateX(-50%) scale(0); opacity: 0; } 50% { transform: translateX(-50%) scale(1.2); opacity: 1; } 60% { transform: translateX(-50%) scale(1); opacity: 1; } 80% { transform: translateX(-50%) scale(1.5); opacity: 0; } }
+
+        /* --- 6. STICKY NOTES SECTION --- */
+        .notes-wall {
+            background-image: radial-gradient(#d90429 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-color: #fff0f3;
+            width: 100%;
+        }
+        .note {
+            width: 280px; padding: 20px; background: #fffd82;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+            font-family: 'Patrick Hand', cursive; font-size: 1.5rem;
+            transform: rotate(-3deg); margin: 15px; display: inline-block; vertical-align: top;
+            position: relative; transition: transform 0.3s;
+        }
+        .note:hover { transform: scale(1.1) rotate(0deg); z-index: 10; }
+        .note::after { content: ''; position: absolute; top: -10px; left: 40%; width: 60px; height: 20px; background: rgba(255,255,255,0.5); transform: rotate(-3deg); }
+        .note.pink { background: #ffc2d1; transform: rotate(2deg); }
+        .note.blue { background: #cbf3f0; transform: rotate(-1deg); }
+
+        /* --- 7. CANDLE LIGHT DINNER ANIMATION --- */
+        .dinner-section {
+            background: var(--night);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .window {
+            position: absolute; top: 50px; width: 200px; height: 150px;
+            background: #0b1d38; border: 5px solid #444; border-radius: 10px;
+            box-shadow: 0 0 50px rgba(255,255,255,0.1);
+        }
+        .moon {
+            width: 40px; height: 40px; background: #fffcdd; border-radius: 50%;
+            position: absolute; top: 20px; right: 20px; box-shadow: 0 0 20px #fffcdd;
+        }
+        .table-set {
+            position: relative; margin-top: 100px; width: 300px; height: 200px;
+        }
+        .table-top {
+            width: 300px; height: 20px; background: white; border-radius: 10px; position: absolute; bottom: 80px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 5;
+        }
+        .table-cloth {
+            width: 0; height: 0; border-left: 150px solid transparent; border-right: 150px solid transparent;
+            border-top: 100px solid #d90429; position: absolute; top: 120px; opacity: 0.9;
+        }
+        .candle {
+            width: 15px; height: 40px; background: #fff; position: absolute; bottom: 100px; left: 142px; z-index: 6; border-radius: 3px;
+        }
+        .flame {
+            width: 10px; height: 15px; background: var(--glow-yellow); border-radius: 50% 50% 20% 20%;
+            position: absolute; top: -15px; left: 2px;
+            animation: flicker 0.5s infinite alternate;
+            box-shadow: 0 0 20px var(--glow-yellow);
+        }
+        .wine-glass {
+            width: 15px; height: 25px; border: 1px solid rgba(255,255,255,0.5); border-radius: 0 0 10px 10px;
+            position: absolute; bottom: 100px; background: rgba(217, 4, 41, 0.5); /* red wine */
+        }
+        .glass-1 { left: 100px; } .glass-2 { right: 100px; }
+
+        @keyframes flicker { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.9); opacity: 0.8; } }
+
+        /* --- 8. PHOTO GALLERY (Scrolls horizontally on mobile, Grid on desktop) --- */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; width: 100%;
+        }
+        .frame {
+            padding: 15px 15px 40px 15px; background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); transform: rotate(var(--r));
+            transition: 0.4s;
+        }
+        .frame:hover { transform: scale(1.05) rotate(0deg); z-index: 20; }
+        .frame img { width: 100%; height: 250px; object-fit: cover;}
+        .frame p { font-family: 'Gloria Hallelujah', cursive; margin-top: 10px; text-align: center; color: #555; }
+
+        /* --- 9. LOVE LETTER --- */
+        .letter-container {
+            max-width: 700px; background: #fff; padding: 60px;
+            border: 2px dashed var(--red); position: relative;
+            box-shadow: 10px 10px 0 var(--soft-pink);
+        }
+        .letter-container:before { content: '❤'; font-size: 30px; color: var(--red); position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--soft-pink); padding: 0 10px; }
+
+        /* --- MOBILE TWEAKS --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 3.5rem; }
+            .kiss-stage { transform: scale(0.7); margin-top: 0; }
+            .dinner-section { padding: 40px 10px; }
+            .letter-container { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <ul class="light-rope">
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <div id="cloud-container"></div>
+
+    <section>
+        <h1>Happy Valentine's Day</h1>
+        <h2 style="font-size: 2rem; color: #555;">Shrutzz ❤️, My Forever Valentine</h2>
+        
+        <div class="kiss-stage">
+            <div class="kiss-heart">❤</div>
+            <div class="doodle-human boy">
+                <div class="head"><div class="eye"></div><div class="hair"></div></div>
+                <div class="body"></div><div class="legs"></div><div class="arm"></div>
+            </div>
+            <div class="doodle-human girl">
+                <div class="head"><div class="eye"></div><div class="hair"></div></div>
+                <div class="body"></div><div class="arm"></div>
+            </div>
+        </div>
+        <p><i> </i> ↓</p>
+    </section>
+
+    <section class="notes-wall">
+        <h2>Why You Mean The World To Me</h2>
+        <div style="text-align: center;">
+            <div class="note">
+                Your smile is the only thing I need to start my day with.
+            </div>
+            <div class="note pink">
+                You support my dreams even when they seem impossible.
+            </div>
+            <div class="note blue">
+                I love how kind you are to everyone you meet.
+            </div>
+            <div class="note">
+                You make the best best memories.
+            </div>
+            <div class="note pink">
+                Life is just less boring and more colorful with you.
+            </div>
+            <div class="note blue">
+                I love you more than i could love anyone else ,and that says a lot.
+            </div>
+        </div>
+    </section>
+
+    <section class="dinner-section">
+        <div class="window"><div class="moon"></div></div>
+        
+        <h2 style="color: #fff; text-shadow: 0 0 10px var(--red); z-index: 10;">Let's Grow Old Together</h2>
+        <p style="color: #ddd; z-index: 10;">A virtual dinner date, until I can take you to a real one.</p>
+
+        <div class="table-set">
+            <div class="table-top"></div>
+            <div class="table-cloth"></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="wine-glass glass-1"></div>
+            <div class="wine-glass glass-2"></div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Our Beautiful Moments</h2>
+        <div class="gallery-grid">
+            <div class="frame" style="--r: -2deg;">
+                <img src="./first-snap.jpeg"
+                <p>The first snap of yourself you sent to me~ 29 oct,2023</p>
+            </div>
+            <div class="frame" style="--r: 2deg;">
+                <img src="./first-date.jpeg"
+                <p>Sketching our first date~ 20 feb,2024</p>
+            </div>
+            <div class="frame" style="--r: -1deg;">
+                <img style=" object-fit: contain; width: 100%; transform: rotate(-90deg); " src="./first-bday.jpeg"
+                <p>Your first birthday with me~ 11 april,2024</p>
+            </div>
+            <div class="frame" style="--r: 3deg;">
+                <img src="home.jpeg"
+                <p>The first time when you visited our home~ 6 oct,2024</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: white;">
+        <h2>Memory Lane</h2>
+        <div style="max-width: 600px; text-align: left; border-left: 4px solid var(--red); padding-left: 30px;">
+         </div>
+           <div style="margin-bottom: 40px;">
+                <h3 style="text-align: left;">Oct 27, 2024</h3>
+                <p>This was the first day when we started talking on chats.</p>
+            </div>
+            <div style="margin-bottom: 40px;">
+                <h3 style="text-align: left;">Feb 14, 2024</h3>
+                <p>This was the first day you confessed your love.</p>
+            </div>
+            <div style="margin-bottom: 40px;">
+                <h3 style="text-align: left;">Feb 20, 2024</h3>
+                <p>This was the day when i proposed you in a cafe.</p>
+            </div>
+            </div>
+    </section>
+
+    <section>
+        <div class="letter-container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">My Promise To You</h2>
+            <p style="text-align: justify; font-family: 'Patrick Hand', cursive; font-size: 1.6rem;">
+                My Dearest Love, <br><br>
+                I wanted to create something that lasts forever, just like my love for you. 
+                This might be simple, but the feelings behind it are infinite. 
+                Thank you for being my rock, my partner, and my best friend. 
+                <br><br>
+                I promise to always be there to hold your hand, to listen to your rants, 
+                and to share every sunset with you. You are the most precious person in my life.
+                <br><br>
+                Love always,<br>
+                Sarthak ❤️
+            </p>
+        </div>
+    </section>
+
+    <footer style="padding: 50px; background: var(--red); color: white; text-align: center;">
+        <h2>Will you be my Valentine?</h2>
+        <p style="color: white;">(Say yes!)</p>
+        <br>
+        <p style="font-size: 0.9rem;">Made with ❤ and code</p>
+    </footer>
+
+    <script>
+        // 1. Generate Clouds dynamically
+        const cloudContainer = document.getElementById('cloud-container');
+        for(let i=0; i<6; i++) {
+            let cloud = document.createElement('div');
+            cloud.classList.add('cloud');
+            cloud.style.top = (Math.random() * 100) + 'vh';
+            cloud.style.width = (Math.random() * 100 + 100) + 'px';
+            cloud.style.height = (Math.random() * 60 + 40) + 'px';
+            cloud.style.animationDuration = (Math.random() * 20 + 20) + 's'; // Slow clouds
+            cloud.style.opacity = Math.random() * 0.5 + 0.3;
+            cloudContainer.appendChild(cloud);
+        }
+
+        // 2. Falling Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤';
+            heart.style.position = 'fixed';
+            heart.style.top = '-10vh';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.color = 'rgba(217, 4, 41, 0.4)';
+            heart.style.zIndex = '-1';
+            heart.style.animation = 'fall 5s linear';
+            
+            document.body.appendChild(heart);
+            
+            // Add Stylesheet rule for fall animation if not exists (handled in CSS, but keyframe needed here if dynamic)
+            // Using inline style for animation to keep it simple
+            let duration = Math.random() * 3 + 2;
+            heart.style.transition = `top ${duration}s linear, opacity ${duration}s ease`;
+            
+            setTimeout(() => {
+                heart.style.top = '110vh';
+                heart.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
